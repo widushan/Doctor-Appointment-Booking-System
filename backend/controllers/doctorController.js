@@ -150,4 +150,41 @@ const doctorDashboard = async (req, res) => {
 }
 
 
-export { changeAvailability, doctorList, loginDoctor, appointmentsDoctor, appointmentComplete, appointmentCancel, doctorDashboard }
+// API to get Doctor Profile for doctor panel
+const doctorProfile = async (req, res) => {
+    try {
+        const { docId } = req.body
+        const profileData = await doctorModel.findById(docId).select('-password')
+
+        if (profileData) {
+            res.json({ success: true, profileData })
+        } else {
+            res.json({ success: false, message: "Doctor not found" })
+        }
+    } catch (error) {
+        console.log(error)
+        res.json({ success: false, message: error.message })
+    }
+}
+
+
+// API to update Doctor Profile for doctor panel
+const updateDoctorProfile = async (req, res) => {
+    try {
+        const { docId, degree, experience, about, available, fees, address } = req.body
+
+        await doctorModel.findByIdAndUpdate(docId, { degree, experience, about, available, fees, address  })
+
+        res.json({ success: true, message: "Profile updated successfully" })
+        
+    } catch (error) {
+       console.log(error)
+        res.json({ success: false, message: error.message }) 
+    }
+}
+
+
+export { changeAvailability, doctorList, loginDoctor, 
+    appointmentsDoctor, appointmentComplete, appointmentCancel, 
+    doctorDashboard, 
+    doctorProfile, updateDoctorProfile }
