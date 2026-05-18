@@ -70,6 +70,14 @@ npm install
 npm run dev
 ```
 
+### frontend  -
+
+vercel link ->
+https://doctor-appointment-booking-system-r-rosy.vercel.app/
+
+<img width="1908" height="992" alt="Image" src="https://github.com/user-attachments/assets/19f121ff-614e-4205-a9f0-d9f3b86d9430" />
+
+
 ### 4. Setup Admin Panel
 ```bash
 cd ../admin
